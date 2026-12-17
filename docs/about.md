@@ -47,4 +47,4 @@ I have teaching experience from both my undergraduate and graduate studies with 
 
 Previously, I conducted polymer materials research with Professor Christina Cooley at Trinity University in San Antonio, Tx working on an analytical technique to mass and characterize polymers and polymer-based materials.
 
-Outside of my chemistry research, I enjoy going thrifting, playing my French horn in a community orchestra, and exploring the Bay Area with friends! Also, in December, I attempt to solve the [Advent of Code](https://adventofcode.com/2025/about) challenges for each year.
+Outside of my chemistry research, I enjoy going thrifting, playing my French horn in a community orchestra, and exploring the Bay Area with friends! Also, in December, I attempt to solve the [Advent of Code](https://adventofcode.com/2025/about) challenges for each year. I was also the Texas state University Interscholastic League (UIL) Computer Applications champion in high school (2019).
