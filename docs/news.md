@@ -5,6 +5,8 @@
 
 - 06/24/26 - Presented my work on developing a machine learning model for the prediction of amorphous ice IR spectra at the International Symposium on Molecular Spectroscopy (ISMS)
 
+- 05/13/26 - Awarded the UC Berkeley Outstanding GSI Award for my work in Chem 1AL!
+
 - 04/01/26 - [Conference Paper](https://link.springer.com/chapter/10.1007/978-3-032-18974-5_23) on satellite image classification using machine learning published  
 
 - 11/19/25 - [ACS Omega Paper](https://doi.org/10.1021/acsomega.5c09072) on fluorogenic polymerization optimization published

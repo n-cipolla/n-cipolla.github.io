@@ -32,19 +32,21 @@
 
 I'm a 2nd year **PhD Candidate in Astrochemistry at the University of California, Berkeley**, working in the group of [Jennifer Bergner](https://www.jbergner.com/group.html) on applications of machine learning and artifical intelligence in the astrochemistry space *(pun intended)*.
 
-I am currently working on a project on using machine learning techniques to predict astrochemically relevant spectra of low-temperature, multi-component solids, which we believe to be relevant to planet formation. I am also working on the DiskStrat ALMA Large Program to characterize the cospatial relationships between ice and gas features using matching JWST data.
+I work on a variety of projects, computational and observational, within this group. The computation projects are focused on supportting experimental astrochemical research and studying the impact and application of machine learning to the field. I am working on a project on using machine learning techniques to predict astrochemically relevant spectra of low-temperature, multi-component solids which we believe to be relevant to planet formation. I have also contributed to the Agent's Last Exam (ALE) benchmark, providing astrochemistry tasks to better understand the capacity of agentic AI in our field.
+
+My observational work has included a main project in the **DiskStrat ALMA Large Program** (2024.1.01212.L) on characterizing the cospatial relationships between ice and gas in protoplanetary disks. I also have been studing the emission and absorption of carbon monoxide (CO) in edge-on protoplanetary disks as part of the **JWST JEDIce program** (GO \#5299). 
 
 I am passionate about advancing **Chemical Education** and **Science-Based outreach** and have published a *computational teaching lab* that walks students through aspects of the Fourier Transform in colaboration with professors at Trinity University, Chatham University, and the University of Colorado, Boulder. For more information, you can read our [Journal of Chemical Education paper](https://doi.org/10.1021/acs.jchemed.4c01439) or check out a recreation of one of the interactive sections on the [Demos page](demos.html).
 
-<br><br><br>
+<!-- <br><br><br>
 <div style='display:flex; gap:20px; justify-content:center;'>
   <img src="assets/FT.png" alt="Fourier Transform Visualized" loading="lazy" width="378">
   <img src="assets/ChemDemo.jpg" alt="Demonstration" width="194" height="264" loading="lazy"> 
 </div>
-<br><br>
+<br><br> -->
 
-I have teaching experience from both my undergraduate and graduate studies with time as a Graduate Student Instructor for Chem 1AL (General Chemistry Lab for non-majors) at U.C. Berkeley, peer tutoring for Organic Chemistry I at Trinity University, and serving as a laboratory teaching assistant for the Organic Chemistry I Lab at Trinity University.
+I have teaching experience from both my undergraduate and graduate studies with time as a Graduate Student Instructor (GSI) for Chem 1AL (General Chemistry Lab for non-majors) at U.C. Berkeley, peer tutoring for Organic Chemistry I at Trinity University, and serving as a laboratory teaching assistant for the Organic Chemistry I Lab at Trinity University. As a GSI at UC Berkeley, I was awarded the GSI Teaching and Resource Center's Award for an Outstanding GSI.
 
-Previously, I conducted polymer materials research with Professor Christina Cooley at Trinity University in San Antonio, Tx working on an analytical technique to mass and characterize polymers and polymer-based materials.
+Previously, I conducted polymer materials research with Professor Christina Cooley at Trinity University in San Antonio, Tx working on an analytical technique to mass and characterize polymers and polymer-based materials, and before that I was the [2021 Texas state champion](https://utdirect.utexas.edu/nlogon/uil/vlcp_pub_arch.WBX?s_year=2021&s_conference=5A&s_level_id=S&s_level_nbr=&s_event_abbr=COM&s_submit_sw=X&s_year=2018&s_conference=5A&s_level_id=S&s_level_nbr=&s_gender=&s_round=&s_dept=C&s_area_zone=) in the University Interscholastic League (UIL) [Computer Applications event](https://en.wikipedia.org/wiki/Computer_Applications_(UIL))! 
 
-Outside of my chemistry research, I enjoy going thrifting, playing my French horn in a community orchestra, and exploring the Bay Area with friends! Also, in December, I attempt to solve the [Advent of Code](https://adventofcode.com/2025/about) challenges for each year. I was also the Texas state University Interscholastic League (UIL) Computer Applications champion in high school (2019).
+Outside of my chemistry research, I enjoy going thrifting, playing my French horn in a community orchestra, and exploring the Bay Area with friends! Also, in December, I attempt to solve the [Advent of Code](https://adventofcode.com/2025/about) challenges for each year. 
