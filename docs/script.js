@@ -305,7 +305,7 @@ class MarkdownLoader {
                 .map(li => li.outerHTML)
                 .join('\n');
             contentElement.innerHTML = `
-                <h2 class="title">Recent News</h2>
+                <h1 class="title">Recent News</h1>
                 <ul>${items}</ul>
                 <p><a href="news.html" class="cactus-link">See all news →</a></p>`;
         } catch (error) {
