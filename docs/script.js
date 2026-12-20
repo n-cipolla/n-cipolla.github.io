@@ -1,3 +1,69 @@
+// ============================================================
+// Site pages: edit this list to add, remove or rename pages.
+// `id` must match the `data-page` attribute on that page's <body>.
+// ============================================================
+const SITE_PAGES = [
+    { id: 'about',        label: 'About',        href: 'index.html' },
+    { id: 'news',         label: 'News',         href: 'news.html' },
+    { id: 'publications', label: 'Publications', href: 'publications.html' },
+    { id: 'demos',        label: 'Demos',        href: 'demos.html' },
+    { id: 'timeline',     label: 'Timeline',     href: 'timeline.html' },
+];
+
+// Shared header + banner, injected into <div id="site-chrome"></div> on every page
+// so the nav only has to be maintained in one place.
+function renderSiteChrome() {
+    const mount = document.getElementById('site-chrome');
+    if (!mount) return;
+
+    const currentPage = document.body.dataset.page || 'about';
+    const isHome = currentPage === 'about';
+
+    const navLinks = SITE_PAGES.map(p => {
+        const active = p.id === currentPage;
+        return `<a href="${p.href}" data-page="${p.id}"${active ? ' class="active" aria-current="page"' : ''}>${p.label}</a>`;
+    }).join('\n                ');
+
+    mount.outerHTML = `
+    <header id="main-header" class="group">
+        <div class="header-grid">
+            <nav class="mobile-nav-menu header-nav sm:flex sm:flex-row sm:items-center" id="navigation-menu">
+                ${navLinks}
+            </nav>
+            <div class="header-controls flex items-center gap-3">
+                <button id="theme-toggle" class="flex h-7 w-7 items-center justify-center rounded-md border border-accent-2/20 bg-accent-2/10 p-1 transition-colors hover:bg-accent-2/20" aria-label="Switch to dark theme">
+                    <svg class="sun-icon h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="moon-icon h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+                <button id="toggle-navigation-menu" class="flex h-7 w-7 items-center justify-center rounded-md border border-accent-2/20 bg-accent-2/10 p-1 transition-colors hover:bg-accent-2/20 sm:hidden" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner: full size on the home page, compact on the others.
+         Drop your image at assets/banner.jpg (wide, ~2400x800); if missing, a green gradient is used. -->
+    <section class="site-banner${isHome ? '' : ' site-banner--compact'}" id="top" aria-label="Introduction">
+        <img src="assets/banner.jpg" alt="" class="site-banner-img" onerror="this.remove()">
+        <div class="site-banner-overlay"></div>
+        <div class="site-banner-content">
+            <p class="site-banner-eyebrow">PhD Student · UC Berkeley</p>
+            <${isHome ? 'h1' : 'p'} class="site-banner-title"><a href="index.html" class="site-banner-home">Nick Cipolla</a></${isHome ? 'h1' : 'p'}>
+            ${isHome ? '<p class="site-banner-tagline">Applying machine learning to observational and experimental astrochemistry.</p>' : ''}
+        </div>
+    </section>`;
+}
+
 // Theme management
 class ThemeManager {
     constructor() {
@@ -144,13 +210,6 @@ class SmoothScroll {
                     const targetRect = targetElement.getBoundingClientRect();
                     const targetPosition = window.pageYOffset + targetRect.top - (headerHeight + extraMargin);
                     
-                    // Immediately update active state for better UX
-                    const sectionId = targetId.substring(1);
-                    const navigationHighlight = window.navigationHighlightInstance;
-                    if (navigationHighlight) {
-                        navigationHighlight.highlightNavLink(sectionId);
-                    }
-                    
                     window.scrollTo({
                         top: targetPosition,
                         behavior: 'smooth'
@@ -164,73 +223,8 @@ class SmoothScroll {
     }
 }
 
-// Active navigation link highlighting
-class NavigationHighlight {
-    constructor() {
-        this.sections = [];
-        this.navLinks = [];
-        this.init();
-    }
-
-    init() {
-        // Get all sections and navigation links
-        this.sections = document.querySelectorAll('section[id]');
-        this.navLinks = document.querySelectorAll('#navigation-menu a[href^="#"]');
-        
-        if (this.sections.length > 0 && this.navLinks.length > 0) {
-            // Set initial active state based on URL hash only
-            this.setInitialActiveState();
-            
-            // Handle hash changes (but no scroll-based highlighting)
-            window.addEventListener('hashchange', () => {
-                this.handleHashChange();
-            });
-        }
-    }
-
-    setInitialActiveState() {
-        const hash = window.location.hash;
-        if (hash && hash !== '#') {
-            const targetId = hash.substring(1);
-            this.highlightNavLink(targetId);
-        }
-        // No default active state - only highlight when there's a hash in URL
-    }
-
-    handleHashChange() {
-        const hash = window.location.hash;
-        if (hash && hash !== '#') {
-            const targetId = hash.substring(1);
-            this.highlightNavLink(targetId);
-        } else {
-            // Clear all active states when there's no hash
-            this.clearAllActiveStates();
-        }
-    }
-
-    highlightNavLink(activeId) {
-        // Remove active class from all links
-        this.navLinks.forEach(link => {
-            link.classList.remove('active');
-            link.removeAttribute('aria-current');
-        });
-
-        // Add active class to current link
-        const activeLink = document.querySelector(`#navigation-menu a[href="#${activeId}"]`);
-        if (activeLink) {
-            activeLink.classList.add('active');
-            activeLink.setAttribute('aria-current', 'page');
-        }
-    }
-
-    // Method to clear all active states (useful for debugging)
-    clearAllActiveStates() {
-        this.navLinks.forEach(link => {
-            link.classList.remove('active');
-            link.removeAttribute('aria-current');
-        });
-    }
-}
+// Active navigation link highlighting is now done in renderSiteChrome(),
+// based on the <body data-page="..."> of the current page.
 
 // Header state: reveal the small name once the banner's big name is out of view,
 // and add a subtle shadow once the page has scrolled.
@@ -285,6 +279,8 @@ class LazyImageLoader {
 class MarkdownLoader {
     constructor() {
         this.sections = ['about', 'news', 'publications', 'demos', 'timeline'];
+        // How many news items to show on the home page
+        this.recentNewsCount = 4;
         this.init();
     }
 
@@ -293,6 +289,33 @@ class MarkdownLoader {
         this.sections.forEach(section => {
             this.loadMarkdown(section);
         });
+        this.loadRecentNews();
+    }
+
+    // Home page: show the latest few items from news.md with a link to the full page
+    async loadRecentNews() {
+        const contentElement = document.getElementById('recent-news-content');
+        if (!contentElement) return;
+        try {
+            const response = await fetch('news.md');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const temp = document.createElement('div');
+            temp.innerHTML = this.parseMarkdown(await response.text());
+            const items = Array.from(temp.querySelectorAll('li'))
+                .slice(0, this.recentNewsCount)
+                .map(li => li.outerHTML)
+                .join('\n');
+            contentElement.innerHTML = `
+                <h2 class="title">Recent News</h2>
+                <ul>${items}</ul>
+                <p><a href="news.html" class="cactus-link">See all news →</a></p>`;
+            if (typeof window.applyBHoverEffect === 'function') {
+                window.applyBHoverEffect(contentElement);
+            }
+        } catch (error) {
+            console.warn('Could not load recent news:', error.message);
+            contentElement.closest('section')?.remove();
+        }
     }
 
     async loadMarkdown(section) {
@@ -514,15 +537,15 @@ class MarkdownLoader {
 
 // Initialize all functionality when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+    // Build the shared header/banner first so the components below can find them
+    renderSiteChrome();
+
     // Initialize all components
     new ThemeManager();
     new MobileNavigation();
     new SmoothScroll();
     new HeaderState();
 
-    // Make NavigationHighlight available globally for smooth scroll integration
-    window.navigationHighlightInstance = new NavigationHighlight();
-    
     new LazyImageLoader();
     new MarkdownLoader();
     
@@ -761,5 +784,12 @@ prefersReducedMotion.addEventListener('change', () => {
         document.documentElement.style.setProperty('scroll-behavior', 'auto');
     } else {
         document.documentElement.style.setProperty('scroll-behavior', 'smooth');
+    }
+});
+// Resize the demo iframe to fit its content (the demo posts { iframeHeight } to the parent)
+window.addEventListener('message', (e) => {
+    if (e.data && e.data.iframeHeight) {
+        const iframe = document.querySelector('#demos-content iframe');
+        if (iframe) iframe.style.height = e.data.iframeHeight + 'px';
     }
 });

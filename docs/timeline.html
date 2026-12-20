@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline - N Cipolla</title>
+    <meta name="description" content="PhD Student at UC Berkeley studying Astrochemistry with Machine Learning Applications">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-global-bg text-global-text antialiased" data-page="timeline">
+    <!-- Header + banner are filled in by script.js (see SITE_PAGES / renderSiteChrome) -->
+    <div id="site-chrome"></div>
+
+    <main class="mx-auto max-w-3xl px-4 sm:px-8">
+        <section id="timeline" class="mb-16">
+            <div class="prose" id="timeline-content">
+                <div class="loading-spinner">Loading timeline content...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <div class="mx-auto max-w-3xl px-4 sm:px-8 py-8 text-center text-sm opacity-75">
+        <p>Site adapted from <a href="https://jrosser.co.uk/">jrosser.co.uk</a>.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

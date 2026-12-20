@@ -25,99 +25,20 @@
         })();
     </script>
 </head>
-<body class="bg-global-bg text-global-text antialiased">
-    <!-- Fixed Header -->
-    <header id="main-header" class="group">
-        <div class="header-grid">
+<body class="bg-global-bg text-global-text antialiased" data-page="about">
+    <!-- Header + banner are filled in by script.js (see SITE_PAGES / renderSiteChrome) -->
+    <div id="site-chrome"></div>
 
-            <!-- Desktop Navigation -->
-            <nav class="mobile-nav-menu header-nav sm:flex sm:flex-row sm:items-center" id="navigation-menu">
-                <a href="#about">About</a>
-                <a href="#news">News</a>
-                <a href="#publications">Publications</a>
-                <a href="#demos">Demos</a>
-                <a href="#timeline">Timeline</a>
-            </nav>
-
-            <!-- Controls -->
-            <div class="header-controls flex items-center gap-3">
-                <!-- Theme Toggle -->
-                <button id="theme-toggle" class="flex h-7 w-7 items-center justify-center rounded-md border border-accent-2/20 bg-accent-2/10 p-1 transition-colors hover:bg-accent-2/20" aria-label="Switch to dark theme">
-                    <svg class="sun-icon h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
-                    </svg>
-                    <svg class="moon-icon h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                </button>
-
-                <!-- Mobile Menu Toggle -->
-                <button id="toggle-navigation-menu" class="flex h-7 w-7 items-center justify-center rounded-md border border-accent-2/20 bg-accent-2/10 p-1 transition-colors hover:bg-accent-2/20 sm:hidden" aria-expanded="false" aria-label="Toggle navigation menu">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Banner -->
-    <!-- Drop your image at assets/banner.jpg (wide, ~2400x800). If it's missing,
-         the banner falls back to a green gradient so the page still looks finished. -->
-    <section class="site-banner" id="top" aria-label="Introduction">
-        <img src="assets/banner.jpg" alt="" class="site-banner-img" onerror="this.remove()">
-        <div class="site-banner-overlay"></div>
-        <div class="site-banner-content">
-            <p class="site-banner-eyebrow">PhD Student · UC Berkeley</p>
-            <h1 class="site-banner-title">Nick Cipolla</h1>
-            <p class="site-banner-tagline">Applying machine learning to observational and experimental astrochemistry.</p>
-        </div>
-    </section>
-
-    <!-- Main Content -->
     <main class="mx-auto max-w-3xl px-4 sm:px-8">
-        <!-- About Section -->
         <section id="about" class="mb-16">
             <div class="prose" id="about-content">
                 <div class="loading-spinner">Loading about content...</div>
             </div>
         </section>
 
-        <!-- News Section -->
-        <section id="news" class="mb-16">
-            <div class="prose" id="news-content">
-                <div class="loading-spinner">Loading news content...</div>
-            </div>
-        </section>
-
-        <!-- Publications Section -->
-        <section id="publications" class="mb-16">
-            <div class="prose" id="publications-content">
-                <div class="loading-spinner">Loading publications content...</div>
-            </div>
-        </section>
-
-        <!-- Demos Section -->
-        <section id="demos" class="mb-16">
-            <div class="prose" id="demos-content">
-                <div class="loading-spinner">Loading demos content...</div>
-            </div>
-        </section>
-
-        <!-- Resources Section -->
-        <!-- <section id="resources" class="mb-16">
-            <div class="prose" id="resources-content">
-                <div class="loading-spinner">Loading resources content...</div>
-            </div>
-        </section> -->
-
-        <!-- Timeline Section -->
-        <section id="timeline" class="mb-16">
-            <div class="prose" id="timeline-content">
-                <div class="loading-spinner">Loading timeline content...</div>
+        <section id="recent-news" class="mb-16">
+            <div class="prose" id="recent-news-content">
+                <div class="loading-spinner">Loading recent news...</div>
             </div>
         </section>
     </main>
@@ -128,13 +49,5 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-    window.addEventListener("message", (e) => {
-        if (e.data && e.data.iframeHeight) {
-            const iframe = document.querySelector("#demos-content iframe");
-            if (iframe) iframe.style.height = e.data.iframeHeight + "px";
-        }
-    });
-</script>
 </body>
 </html>
